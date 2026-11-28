@@ -45,6 +45,8 @@ function NPC:OnSpawn(ply)
         [HITGROUP_RIGHTLEG_ARMOR] = 5,
     }
     self.CmbEvoArmorBackplate = false
+
+    self:CapabilitiesRemove(CAP_MOVE_SHOOT)
 end
 
 if CLIENT then return end

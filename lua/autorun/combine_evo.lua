@@ -95,6 +95,12 @@ function CMBEVO.LoadNPCS()
 end
 CMBEVO.LoadNPCS()
 hook.Add("OnReloaded", "cmb_evo", CMBEVO.LoadNPCS)
+concommand.Add("cmbevo_reload", function()
+    CMBEVO.LoadNPCS()
+    if SERVER and game.SinglePlayer() then
+        player.GetAll()[1]:SendLua("CMBEVO.LoadNPCS()")
+    end
+end)
 
 -----------------------------------------------------------
 -- NPC Initialize Function

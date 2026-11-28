@@ -7,7 +7,7 @@ ENT.RenderGroup              = RENDERGROUP_BOTH
 
 ENT.InstantFuse = false
 ENT.ImpactFuse = true
-ENT.Delay = 0.8
+ENT.Delay = 0.5
 
 ENT.ExplodeSounds = {
     "^cmb_evo/weapons/frag_explode-1.wav",
@@ -29,7 +29,7 @@ end
 function ENT:Detonate()
     local attacker = IsValid(self:GetOwner()) and self:GetOwner() or self
 
-    util.BlastDamage(self, attacker, self:GetPos(), 200, 25)
+    util.BlastDamage(self, attacker, self:GetPos(), 220, 25)
 
     local fx = EffectData()
     fx:SetOrigin(self:GetPos())
@@ -51,7 +51,7 @@ function ENT:Impact(data, col)
     else
         sound.EmitHint(SOUND_DANGER, self:GetPos(), 96, 0.5, self)
         self:EmitSound("weapons/tripwire/hook.wav", 65, 108)
-        self:GetPhysicsObject():SetVelocityInstantaneous(data.OurNewVelocity * 0.1 + Vector(math.Rand(-25, 25), math.Rand(-25, 25), math.Rand(280, 350)))
+        self:GetPhysicsObject():SetVelocityInstantaneous(data.OurNewVelocity * 0.1 + Vector(math.Rand(-25, 25), math.Rand(-25, 25), math.Rand(200, 300)))
     end
 end
 
